@@ -1,4 +1,15 @@
 services:
+  backend:
+    build: ./docker/php
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_started
   database:
     image: postgres:17-alpine
     environment:
