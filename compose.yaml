@@ -1,5 +1,7 @@
 services:
   backend:
+    environment:
+        DATABASE_URL: "postgresql://helpdesk:helpdesk@database:5432/helpdesk?serverVersion=17&charset=utf8"
     build: ./docker/php
     volumes:
       - ./backend:/app
